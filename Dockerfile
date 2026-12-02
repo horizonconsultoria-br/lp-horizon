@@ -37,7 +37,7 @@ USER nextjs
 EXPOSE 3000
 
 # Healthcheck IPv4 explícito — lição aprendida do DocsGrowth (nginx não bindava ::1)
-HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+HEALTHCHECK --interval=5m --timeout=5s --start-period=2m --start-interval=5s --retries=3 \
   CMD wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1
 
 CMD ["node", "server.js"]
